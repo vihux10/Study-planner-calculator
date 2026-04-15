@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPilot Pro | Enterprise Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(16px); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex">
+
+    <aside class="w-72 bg-slate-900/50 border-r border-slate-800 hidden lg:flex flex-col p-8 space-y-10">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fas fa-bolt text-white"></i>
+            </div>
+            <span class="text-2xl font-black tracking-tighter italic">STUDYPILOT</span>
+        </div>
+
+        <nav class="flex-1 space-y-2">
+            <a href="#" class="flex items-center space-x-4 p-3 bg-indigo-600/10 border-r-4 border-indigo-500 text-indigo-400 font-semibold">
+                <i class="fas fa-layer-group"></i><span>Planning Matrix</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 p-3 text-slate-500 hover:text-slate-200 transition">
+                <i class="fas fa-calendar-check"></i><span>Exam History</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 p-3 text-slate-500 hover:text-slate-200 transition">
+                <i class="fas fa-sliders"></i><span>Algorithm Settings</span>
+            </a>
+        </nav>
+
+        <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50">
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-widest mb-2">Cloud Status</p>
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span class="text-sm font-medium">Render Optimized</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 lg:p-12 overflow-y-auto">
+        <header class="mb-12 flex justify-between items-end">
+            <div>
+                <p class="text-indigo-400 font-bold text-sm tracking-widest uppercase mb-1">Academic Engine v3.0</p>
+                <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight">Strategy Dashboard</h1>
+            </div>
+            <div class="text-right hidden sm:block">
+                <p class="text-slate-500 text-sm font-medium">{{ current_year }} Academic Session</p>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-10">
+            
+            <div class="xl:col-span-4 space-y-6">
+                <div class="glass border border-slate-700/50 p-8 rounded-3xl shadow-2xl">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-plus-circle mr-3 text-indigo-500"></i>Add New Subject
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-black text-slate-500 mb-2 uppercase">Subject Title</label>
+                            <input type="text" id="subj" placeholder="e.g. Advanced Calculus" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-500 mb-2 uppercase">Examination Date</label>
+                            <input type="date" id="deadline" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl p-4 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-500 mb-2 uppercase">Difficulty (1 - 10)</label>
+                            <input type="range" id="level" min="1" max="10" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                        <button onclick="pilot.collect()" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-4 rounded-xl shadow-xl transition-all active:scale-95">
+                            Queue Subject
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl text-center">
+                        <p class="text-slate-500 text-xs font-bold uppercase">Stored</p>
+                        <p id="count" class="text-3xl font-black text-indigo-500 mt-1">0</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl text-center">
+                        <p class="text-slate-500 text-xs font-bold uppercase">Avg Urgency</p>
+                        <p id="avg" class="text-3xl font-black text-emerald-500 mt-1">0.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="xl:col-span-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold">Optimization Results</h2>
+                    <button onclick="pilot.analyze()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-8 py-3 rounded-full transition-all shadow-lg shadow-emerald-500/20">
+                        <i class="fas fa-wand-magic-sparkles mr-2"></i>Generate Plan
+                    </button>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-800/50 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                            <tr>
+                                <th class="px-8 py-5 text-center">Rank</th>
+                                <th class="px-6 py-5">Topic & Strategy</th>
+                                <th class="px-6 py-5">Urgency</th>
+                                <th class="px-6 py-5">Allocated Time</th>
+                                <th class="px-6 py-5">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTable" class="divide-y divide-slate-800">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const pilot = {
+            queue: [],
+            
+            collect() {
+                const label = document.getElementById('subj').value;
+                const deadline = document.getElementById('deadline').value;
+                const level = document.getElementById('level').value;
+
+                if (!label || !deadline) return alert("Error: Missing Data");
+
+                this.queue.push({ label, deadline, level });
+                document.getElementById('count').innerText = this.queue.length;
+                document.getElementById('subj').value = '';
+                console.log("Subject Queued:", label);
+            },
+
+            async analyze() {
+                if (this.queue.length === 0) return alert("Queue Empty");
+
+                const response = await fetch('/api/v1/optimize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tasks: this.queue })
+                });
+
+                const json = await response.json();
+                this.updateUI(json);
+            },
+
+            updateUI(res) {
+                document.getElementById('avg').innerText = res.metadata.average_urgency;
+                const container = document.getElementById('resultsTable');
+                
+                container.innerHTML = res.payload.map((item, index) => `
+                    <tr class="hover:bg-slate-800/30 transition group">
+                        <td class="px-8 py-6 text-center text-slate-600 font-bold">0${index + 1}</td>
+                        <td class="px-6 py-6 font-bold text-white tracking-wide">${item.title}</td>
+                        <td class="px-6 py-6 font-mono text-indigo-400">${item.score}</td>
+                        <td class="px-6 py-6 text-emerald-400 font-bold">${item.load}</td>
+                        <td class="px-6 py-6">
+                            <span class="px-3 py-1 rounded-lg text-[10px] font-black uppercase ${item.theme}">
+                                ${item.intensity}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        };
+    </script>
+</body>
+</html>
